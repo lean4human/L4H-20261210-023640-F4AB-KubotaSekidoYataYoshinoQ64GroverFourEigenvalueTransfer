@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-023640-F4AB-KubotaSekidoYataYoshinoQ64GroverFourEigenvalueTransfer",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite, simple, connected $k$-regular graph $G=(V,E)$, let $A$ be its adjacency matrix and $\\mathcal A=\\{(x,y),(y,x):\\{x,y\\}\\in E\\}$ its set of symmetric arcs. For an arc $a$, let $o(a)$ and $t(a)$ be its origin and terminus and $a^{-1}$ its reversal. Define the boundary matrix $d$ and the reversal matrix $R$ by\n$$\nd_{x,a}=\\frac{\\delta_{x,t(a)}}{\\sqrt{\\deg_G(t(a))}},\n\\qquad R_{a,b}=\\delta_{a,b^{-1}},\n$$\nwhere $\\delta$ is the Kronecker delta. The Grover evolution matrix is $U=R(2d^*d-I)$, where $d^*$ is the conjugate transpose. If $e_x$ is the coordinate unit vector at $x$, then $d^*e_x$ is the vertex-type state at $x$.\n\nDoes there exist such a graph whose set of distinct adjacency eigenvalues is exactly\n$$\n\\sigma(A)=\\{k,k/2,0,-k/2\\}\n$$\nand for which there are distinct vertices $x,y\\in V$, an integer $\\tau\\ge 1$, and $\\gamma\\in\\mathbb C$ with $|\\gamma|=1$ satisfying\n$$\nU^\\tau d^*e_x=\\gamma d^*e_y?\n$$\nIf no such graph exists, prove its nonexistence.",
+          "title": "Kubota–Sekido–Yata–Yoshino Question 6.4 on perfect Grover state transfer with four distinct adjacency eigenvalues",
+          "value": "Decides whether any graph in the exact four-eigenvalue class can realize perfect vertex-type Grover state transfer. A negative answer also excludes transfer on genuine strongly walk-regular graphs by Theorem 1.2."
+        },
+        "zh": {
+          "statement": "设 $G=(V,E)$ 为有限、简单、连通的 $k$-正则图，$A$ 为其邻接矩阵，$\\mathcal A=\\{(x,y),(y,x):\\{x,y\\}\\in E\\}$ 为其双向弧集。对弧 $a$，以 $o(a)$ 和 $t(a)$ 表示其起点和终点，以 $a^{-1}$ 表示其反向弧。定义边界矩阵 $d$ 和弧反转矩阵 $R$ 为\n$$\nd_{x,a}=\\frac{\\delta_{x,t(a)}}{\\sqrt{\\deg_G(t(a))}},\n\\qquad R_{a,b}=\\delta_{a,b^{-1}},\n$$\n其中 $\\delta$ 是 Kronecker 符号。Grover 演化矩阵为 $U=R(2d^*d-I)$，其中 $d^*$ 表示共轭转置。若 $e_x$ 是顶点 $x$ 处的坐标单位向量，则 $d^*e_x$ 是顶点 $x$ 对应的顶点型态。\n\n是否存在这样的图，其不同邻接特征值的集合恰为\n$$\n\\sigma(A)=\\{k,k/2,0,-k/2\\},\n$$\n且存在互不相同的顶点 $x,y\\in V$、整数 $\\tau\\ge 1$ 以及满足 $|\\gamma|=1$ 的 $\\gamma\\in\\mathbb C$，使得\n$$\nU^\\tau d^*e_x=\\gamma d^*e_y?\n$$\n若不存在这样的图，请证明其不存在。",
+          "title": "Kubota–Sekido–Yata–Yoshino 问题 6.4：具有四个不同邻接特征值的图上的 Grover 完美态转移",
+          "value": "判定这一恰有四个不同特征值的图类中是否可能出现顶点型 Grover 完美态转移。若答案为否，结合定理 1.2 还可排除真正强步正则图上的此类转移。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sho Kubota",
+          "Hiroto Sekido",
+          "Harunobu Yata",
+          "Kiyoto Yoshino"
+        ],
+        "locator": "§6, Question 6.4, p. 19, and the preceding paragraph. See §2.1, p. 3, for the Grover matrix and §2.2, p. 4, Definition 2.3 for vertex-type perfect state transfer and the distinct-eigenvalue set.",
+        "path": "README.md",
+        "prior_credit": "Kubota, Sekido, Yata and Yoshino establish the necessary spectrum for genuine strongly walk-regular graphs in Theorem 1.2 and Corollary 4.13. Proposition 6.3 establishes possible minimum transfer times, and the subsequent paragraph excludes the known graph realizations in their tables. TrureTuring contributors give a full formal refutation of the existence assertion in the fixed GroverFourEigenvalueTransfer.result declaration.",
+        "revision": "7b256355208c2f994fc868912a61261aab332023",
+        "sha256": "53c33c82a7ab148eb2df10ff8bbe1ba1a26d77e67b9ee540899a08ecd892fd6f"
+      },
+      "state": "preparing",
+      "target_digest": "763a465fe6bd603afff5b6ea8ed322a994bda93e63201ae8440f42bc10ff16de"
+    }
+  }
 }
