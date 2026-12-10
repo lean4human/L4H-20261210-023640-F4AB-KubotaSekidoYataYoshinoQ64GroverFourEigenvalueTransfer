@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Distinct transfer vertices make the connected vertex set nontrivial, so each vertex has a neighbor and regularity gives k > 0. The spectrum and transfer clauses also exclude a singleton.",
+      "clause": "graph",
+      "conclusion": "These conjuncts specify the graph in the existence assertion. The same graph is passed to its adjacency matrix, Grover evolution and both states.",
+      "definitions": "Section 2 starts with finite graphs whose edges are unordered pairs of distinct vertices. Fintype and SimpleGraph encode finiteness, symmetry and irreflexivity.",
+      "dependencies": "Mathlib supplies Fintype and SimpleGraph. The decidability instances provide finite indexing and decisions for matrix entries on the same graph.",
+      "hypotheses": "G.Connected and G.IsRegularOfDegree k impose connectedness and degree k at every vertex, as required by Question 6.4.",
+      "nonvacuity": "The graph hypotheses constrain actual witnesses. The paper gives examples with the specified spectrum, including degree four and order eight in Table 2, leaving transfer as an additional requirement.",
+      "quantifiers": "Question 6.4 asks for one witness graph and degree. Lean existentially binds the finite vertex type V, its simple graph G and the natural degree k.",
+      "scope_and_credit": "Question 6.4 and the graph convention in Section 2 are due to Kubota, Sekido, Yata and Yoshino in the pinned arXiv version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every dart terminates at a vertex incident to that edge. The square-root denominator there is positive, and the off-terminus entry is zero.",
+      "clause": "terminus",
+      "conclusion": "The matrix V by G.Dart encodes d. Each column has the specified weight at its terminus and zero at every other vertex.",
+      "definitions": "SimpleGraph.Dart.snd is the terminus. The conditional implements the Kronecker delta with inverse square-root weight at that endpoint.",
+      "dependencies": "The construction uses Mathlib degrees, Real.sqrt, the cast into complex scalars and finite matrix indexing by darts.",
+      "hypotheses": "Section 2.1 writes the denominator using the degree at x. When the Kronecker delta is one, x is the terminus, and the same degrees appear in both expressions.",
+      "nonvacuity": "Every dart column has an actual nonzero entry at its terminus. A positive-degree connected witness has darts and normalized vertex states.",
+      "quantifiers": "The definition gives an entry for every vertex x and symmetric arc a of G, as in Section 2.1.",
+      "scope_and_credit": "The boundary matrix is the construction in Section 2.1, p. 3. The target uses the source terminus convention for its vertex states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For nonconsecutive arcs the incidence and reversal terms both vanish. A reversed arc receives the diagonal-identity correction after applying R.",
+      "clause": "evolution",
+      "conclusion": "The entry is twice the incidence coefficient divided by that degree, minus the reversal delta. This is the entry of R(2d* d − I) given in Section 2.1.",
+      "definitions": "The condition b.snd = a.fst is t(b) = o(a). The reversal contribution occurs exactly when a is b.symm, which also satisfies that incidence condition.",
+      "dependencies": "The entrywise definition uses Mathlib dart reversal and finite complex matrices. The subsequent power is the matrix power on that dart space.",
+      "hypotheses": "The denominator is the degree at the terminus of b and is positive there because b is a dart of G. The same graph defines every entry.",
+      "nonvacuity": "The coefficient defines the walk on all darts of any candidate graph. Its use in the transfer equation places an actual time-evolved state constraint on witnesses.",
+      "quantifiers": "The evolution is a complex square matrix with entries for all ordered pairs of darts a and b.",
+      "scope_and_credit": "Section 2.1 attributes the Grover entry formula to its reference 24, Lemma 5.1. The source authors use that formula to define the walk in this problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive degree gives unit norm, and distinct vertices have disjoint terminus supports. Distinct vertices thus give the two distinct states the paper requires.",
+      "clause": "vertex_state",
+      "conclusion": "Multiplying the conjugate transpose by the coordinate vector produces the arc-indexed vertex-type state from Definition 2.3.",
+      "definitions": "Pi.single x 1 is the standard coordinate vector at x. The matrix superscript ᴴ denotes the conjugate transpose of the normalized terminus matrix.",
+      "dependencies": "Mathlib supplies the conjugate transpose, matrix-vector product and coordinate vector. The target definition uses its own normalized terminus matrix.",
+      "hypotheses": "In the connected regular positive-degree graph each vertex has k incoming darts, each carrying amplitude 1 over the square root of k in its state.",
+      "nonvacuity": "Each candidate vertex state has norm one with a nonempty support, so the transfer equation compares genuine states in the arc space.",
+      "quantifiers": "The state definition applies to each vertex x of the same graph, with x and y later chosen as distinct vertices of that graph.",
+      "scope_and_credit": "Section 2.2, p. 4 defines vertex-type states immediately before Definition 2.3 and uses them for the paper’s notion of transfer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Because k is positive for a candidate with distinct vertices, all four values are different. The halves are taken in the real numbers, so no integer truncation occurs.",
+      "clause": "spectrum",
+      "conclusion": "Question 6.4 gives this exact adjacency spectrum, with the notation for distinct eigenvalues specified just after Definition 2.3 and used in Proposition 6.3.",
+      "definitions": "The simple undirected graph has a real symmetric adjacency matrix, also Hermitian over the complex numbers. Its real spectrum describes the distinct eigenvalues.",
+      "dependencies": "The representation uses Mathlib’s real spectrum of a complex Hermitian adjacency matrix and finite set notation in Set ℝ.",
+      "hypotheses": "The hypothesis requires each displayed value k, k/2, 0 and −k/2, and the set equality excludes every other value. It leaves all multiplicities unrestricted.",
+      "nonvacuity": "Table 2 on p. 17 lists a realization for k = 4 and n = 8. The source spectral class thus has instances and the transfer requirement remains substantive.",
+      "quantifiers": "The spectral equality concerns the same particular G and k existentially chosen in the graph clause, with each side interpreted as a set.",
+      "scope_and_credit": "Question 6.4 uses the set of eigenvalues. The existence entries with specified multiplicities in Tables 2 and 3 are independent graph-realization questions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero time, transfer to the starting vertex and a zero phase are excluded by the explicit conjuncts. Every positive integer time is in the domain.",
+      "clause": "transfer_existence",
+      "conclusion": "The matrix-vector equality expresses transfer from x to y. The target asserts existence, whose negation is the requested nonexistence answer.",
+      "definitions": "Matrix powering and multiplication evolve the initial vertex-type state at x for t steps. Complex scalar action applies the phase to the state at y.",
+      "dependencies": "The proposition uses only the target’s Grover and vertex-state definitions and Mathlib. The independently cited TrureTuring result supplies its negation in Solution.lean.",
+      "hypotheses": "The conjuncts x ≠ y, 0 < t and ‖γ‖ = 1 give distinct states, positive integral time and a phase of modulus one, as on source p. 4.",
+      "nonvacuity": "The transfer condition compares nonzero unit states at distinct vertices. An existence witness would require all graph, spectrum and transfer conditions simultaneously.",
+      "quantifiers": "The source asks for some ordered pair x,y in V, some positive integer time and some unit complex phase. Lean binds all four existentially after the graph hypotheses.",
+      "scope_and_credit": "Question 6.4 is posed in the pinned paper after ruling out listed realizations. TrureTuring’s fixed result supplies the general negative answer.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "51b01fa4ff1fd9b8a56ab22e6807ccb8798ef6e5effa112cd595661ba33e6751",
+  "repository": "lean4human/L4H-20261210-023640-F4AB-KubotaSekidoYataYoshinoQ64GroverFourEigenvalueTransfer",
+  "reviewer_operation": "site-review-upYhutVfMy2-9Iv0GlJ4ANx6xGfYzz29XUO6LqTlfAE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six clauses account for the graph domain, normalized boundary matrix, reversal and Grover evolution, vertex states, exact adjacency spectrum, and the full existential transfer claim of Question 6.4. Sections 2.1 and 2.2 supply the definitions, and p. 19 supplies the exact spectrum and the conditional request to prove nonexistence. The target retains all graph and transfer quantifiers and permits its negation to answer the question.",
+  "source_digest": "53c33c82a7ab148eb2df10ff8bbe1ba1a26d77e67b9ee540899a08ecd892fd6f",
+  "target_id": "proposition"
+}

@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a finite, simple, connected $k$-regular graph $G=(V,E)$",
+      "id": "graph",
+      "lean_fragment": "∃ (V : Type u) (_ : Fintype V) (_ : DecidableEq V) (G : SimpleGraph V)\n    (_ : DecidableRel G.Adj) (k : ℕ),\n    G.Connected ∧ G.IsRegularOfDegree k ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "d_{x,a}=\\frac{\\delta_{x,t(a)}}{\\sqrt{\\deg_G(t(a))}},",
+      "id": "terminus",
+      "lean_fragment": "fun x a => if x = a.snd then (Real.sqrt (G.degree a.snd : ℝ) : ℂ)⁻¹ else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\qquad R_{a,b}=\\delta_{a,b^{-1}},\n$$\nwhere $\\delta$ is the Kronecker delta. The Grover evolution matrix is $U=R(2d^*d-I)$",
+      "id": "evolution",
+      "lean_fragment": "fun a b => if b.snd = a.fst then\n    2 / (G.degree b.snd : ℂ) - (if a = b.symm then 1 else 0) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If $e_x$ is the coordinate unit vector at $x$, then $d^*e_x$ is the vertex-type state at $x$.",
+      "id": "vertex_state",
+      "lean_fragment": "(groverFourEigenvalueTerminus G)ᴴ *ᵥ Pi.single x 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist such a graph whose set of distinct adjacency eigenvalues is exactly\n$$\n\\sigma(A)=\\{k,k/2,0,-k/2\\}\n$$",
+      "id": "spectrum",
+      "lean_fragment": "spectrum ℝ (G.adjMatrix ℂ) = ({(k : ℝ), (k : ℝ) / 2, 0, -(k : ℝ) / 2} : Set ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and for which there are distinct vertices $x,y\\in V$, an integer $\\tau\\ge 1$, and $\\gamma\\in\\mathbb C$ with $|\\gamma|=1$ satisfying\n$$\nU^\\tau d^*e_x=\\gamma d^*e_y?\n$$\nIf no such graph exists, prove its nonexistence.",
+      "id": "transfer_existence",
+      "lean_fragment": "∃ (x y : V) (t : ℕ) (γ : ℂ),\n      x ≠ y ∧ 0 < t ∧ ‖γ‖ = 1 ∧\n      (groverFourEigenvalueEvolution G ^ t) *ᵥ groverFourEigenvalueVertexState G x =\n        γ • groverFourEigenvalueVertexState G y",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7b256355208c2f994fc868912a61261aab332023",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Mathlib target describes the authors’ existence assertion using the arc-space Grover evolution, normalized vertex states and exact adjacency spectrum. The separate solution cites the fixed TrureTuring theorem for the negative direction.",
+      "credit": "Sho Kubota, Hiroto Sekido, Harunobu Yata and Kiyoto Yoshino pose Question 6.4 on p. 19 of arXiv:2506.02530v2. Section 2.1 defines the Grover walk, and Section 2.2 defines vertex-type transfer and gives the distinct-eigenvalue convention in the paragraph after Definition 2.3. The fixed TrureTuring result is credited separately as the refutation.",
+      "motivation": "Question 6.4 asks whether any connected regular graph in the exact four-eigenvalue class exhibits perfect vertex-type Grover transfer. A negative answer, combined with Theorem 1.2, excludes such transfer on genuine strongly walk-regular graphs.",
+      "statement": "For a finite, simple, connected $k$-regular graph $G=(V,E)$, let $A$ be its adjacency matrix and $\\mathcal A=\\{(x,y),(y,x):\\{x,y\\}\\in E\\}$ its set of symmetric arcs. For an arc $a$, let $o(a)$ and $t(a)$ be its origin and terminus and $a^{-1}$ its reversal. Define the boundary matrix $d$ and the reversal matrix $R$ by\n$$\nd_{x,a}=\\frac{\\delta_{x,t(a)}}{\\sqrt{\\deg_G(t(a))}},\n\\qquad R_{a,b}=\\delta_{a,b^{-1}},\n$$\nwhere $\\delta$ is the Kronecker delta. The Grover evolution matrix is $U=R(2d^*d-I)$, where $d^*$ is the conjugate transpose. If $e_x$ is the coordinate unit vector at $x$, then $d^*e_x$ is the vertex-type state at $x$.\n\nDoes there exist such a graph whose set of distinct adjacency eigenvalues is exactly\n$$\n\\sigma(A)=\\{k,k/2,0,-k/2\\}\n$$\nand for which there are distinct vertices $x,y\\in V$, an integer $\\tau\\ge 1$, and $\\gamma\\in\\mathbb C$ with $|\\gamma|=1$ satisfying\n$$\nU^\\tau d^*e_x=\\gamma d^*e_y?\n$$\nIf no such graph exists, prove its nonexistence.",
+      "title": "Kubota–Sekido–Yata–Yoshino Question 6.4 on perfect Grover state transfer with four distinct adjacency eigenvalues"
+    },
+    "zh": {
+      "contribution": "冻结的 Mathlib 目标以双向弧上的演化、归一化顶点型态和准确的邻接谱集合表达原文存在性命题。另附的解答引用固定版本的 TrureTuring 声明，给出该存在性命题的否定。",
+      "credit": "Sho Kubota、Hiroto Sekido、Harunobu Yata 与 Kiyoto Yoshino 在 arXiv:2506.02530v2 第 19 页提出问题 6.4。第 2.1 节给出 Grover 行走，第 2.2 节定义 2.3 规定顶点型转移，其后紧接的段落约定不同特征值的集合。一般性否证归于固定版本中的 TrureTuring 贡献者。",
+      "motivation": "问题 6.4 询问在邻接特征值集合恰为所列四值的连通正则图中，能否发生顶点型 Grover 完美态转移。否定答案结合定理 1.2，可排除真正强步正则图上的此类转移。",
+      "statement": "设 $G=(V,E)$ 为有限、简单、连通的 $k$-正则图，$A$ 为其邻接矩阵，$\\mathcal A=\\{(x,y),(y,x):\\{x,y\\}\\in E\\}$ 为其双向弧集。对弧 $a$，以 $o(a)$ 和 $t(a)$ 表示其起点和终点，以 $a^{-1}$ 表示其反向弧。定义边界矩阵 $d$ 和弧反转矩阵 $R$ 为\n$$\nd_{x,a}=\\frac{\\delta_{x,t(a)}}{\\sqrt{\\deg_G(t(a))}},\n\\qquad R_{a,b}=\\delta_{a,b^{-1}},\n$$\n其中 $\\delta$ 是 Kronecker 符号。Grover 演化矩阵为 $U=R(2d^*d-I)$，其中 $d^*$ 表示共轭转置。若 $e_x$ 是顶点 $x$ 处的坐标单位向量，则 $d^*e_x$ 是顶点 $x$ 对应的顶点型态。\n\n是否存在这样的图，其不同邻接特征值的集合恰为\n$$\n\\sigma(A)=\\{k,k/2,0,-k/2\\},\n$$\n且存在互不相同的顶点 $x,y\\in V$、整数 $\\tau\\ge 1$ 以及满足 $|\\gamma|=1$ 的 $\\gamma\\in\\mathbb C$，使得\n$$\nU^\\tau d^*e_x=\\gamma d^*e_y?\n$$\n若不存在这样的图，请证明其不存在。",
+      "title": "Kubota–Sekido–Yata–Yoshino 问题 6.4：具有四个不同邻接特征值的图上的 Grover 完美态转移"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-023640-F4AB-KubotaSekidoYataYoshinoQ64GroverFourEigenvalueTransfer",
+  "review_scope": {
+    "boundary_cases": "Distinct vertices in a connected regular graph imply positive degree. Positivity of the time and norm one of the phase are explicit, and the exact spectrum requires all four distinct values.",
+    "correspondence": {
+      "conclusion": "The target asserts that all the graph and transfer witnesses exist and satisfy the source transfer equation. The cited result is a disproof of this same existence assertion.",
+      "correspondence": "SimpleGraph.Dart indexes the evolution and states. The entry formula agrees with Section 2.1, and conjugate transpose applied to Pi.single agrees with the vertex type definition. The set equality and witness conjuncts preserve the entire source claim.",
+      "definitions": "Sections 2.1 and 2.2 give symmetric arcs, normalized terminus incidence, reversal, Grover evolution, coordinate vertex states and perfect vertex-type transfer. The paragraph following Definition 2.3 specifies the distinct-eigenvalue set.",
+      "hypotheses": "The source assumes finite simple undirected graphs. The selected graph is connected and regular of degree k, with exactly the displayed adjacency eigenvalues. The transfer uses distinct vertices, a positive integer time and a unit complex phase.",
+      "reviewer": "site-review-upYhutVfMy2-9Iv0GlJ4ANx6xGfYzz29XUO6LqTlfAE",
+      "scope": "The target covers the entire Question 6.4 spectral class, with unrestricted order and multiplicities. The eigenvalue-support question and individual table realizations have separate source coordinates.",
+      "source_statement": "Question 6.4 on p. 19 asks for the existence of a connected regular graph with the specified eigenvalues and perfect state transfer, and asks for nonexistence to be proved if the answer is negative."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its Grover evolution, terminus matrix and states locally. The fixed TrureTuring import appears in the separate disproof and is verified by the topic repository CI.",
+    "domains": "V is a finite vertex type, G a simple undirected graph, k and the discrete time natural numbers, the spectrum a set of real scalars, and the phase and arc-space amplitudes complex.",
+    "nonvacuity": "The source recognizes graphs with the displayed spectrum, including the degree-four, order-eight realization in Table 2. Transfer is a separate substantive condition on the corresponding nonzero states.",
+    "preparer": "site-publication-7b256355208c2f994fc868912a61261aab332023",
+    "reviewer": "site-review-upYhutVfMy2-9Iv0GlJ4ANx6xGfYzz29XUO6LqTlfAE",
+    "source_sha256": "53c33c82a7ab148eb2df10ff8bbe1ba1a26d77e67b9ee540899a08ecd892fd6f",
+    "target_digest": "763a465fe6bd603afff5b6ea8ed322a994bda93e63201ae8440f42bc10ff16de"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sho Kubota",
+      "Hiroto Sekido",
+      "Harunobu Yata",
+      "Kiyoto Yoshino"
+    ],
+    "locator": "§6, Question 6.4, p. 19, and the preceding paragraph. See §2.1, p. 3, for the Grover matrix and §2.2, p. 4, Definition 2.3 for vertex-type perfect state transfer and the distinct-eigenvalue set.",
+    "path": "README.md",
+    "prior_credit": "Kubota, Sekido, Yata and Yoshino establish the necessary spectrum for genuine strongly walk-regular graphs in Theorem 1.2 and Corollary 4.13. Proposition 6.3 establishes possible minimum transfer times, and the subsequent paragraph excludes the known graph realizations in their tables. TrureTuring contributors give a full formal refutation of the existence assertion in the fixed GroverFourEigenvalueTransfer.result declaration.",
+    "revision": "7b256355208c2f994fc868912a61261aab332023",
+    "sha256": "53c33c82a7ab148eb2df10ff8bbe1ba1a26d77e67b9ee540899a08ecd892fd6f"
+  },
+  "source_digest": "53c33c82a7ab148eb2df10ff8bbe1ba1a26d77e67b9ee540899a08ecd892fd6f",
+  "sources": {
+    "README.md": {
+      "sha256": "53c33c82a7ab148eb2df10ff8bbe1ba1a26d77e67b9ee540899a08ecd892fd6f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators ComplexConjugate Matrix\n\nuniverse u\n\nnoncomputable def groverFourEigenvalueEvolution {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : Matrix G.Dart G.Dart ℂ :=\n  fun a b => if b.snd = a.fst then\n    2 / (G.degree b.snd : ℂ) - (if a = b.symm then 1 else 0) else 0\n\nnoncomputable def groverFourEigenvalueTerminus {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] : Matrix V G.Dart ℂ :=\n  fun x a => if x = a.snd then (Real.sqrt (G.degree a.snd : ℝ) : ℂ)⁻¹ else 0\n\nnoncomputable def groverFourEigenvalueVertexState {V : Type*} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) [DecidableRel G.Adj] (x : V) : G.Dart → ℂ :=\n  (groverFourEigenvalueTerminus G)ᴴ *ᵥ Pi.single x 1\n\ndef wishpool_target_prop : Prop :=\n  ∃ (V : Type u) (_ : Fintype V) (_ : DecidableEq V) (G : SimpleGraph V)\n    (_ : DecidableRel G.Adj) (k : ℕ),\n    G.Connected ∧ G.IsRegularOfDegree k ∧\n    spectrum ℝ (G.adjMatrix ℂ) = ({(k : ℝ), (k : ℝ) / 2, 0, -(k : ℝ) / 2} : Set ℝ) ∧\n    ∃ (x y : V) (t : ℕ) (γ : ℂ),\n      x ≠ y ∧ 0 < t ∧ ‖γ‖ = 1 ∧\n      (groverFourEigenvalueEvolution G ^ t) *ᵥ groverFourEigenvalueVertexState G x =\n        γ • groverFourEigenvalueVertexState G y\n",
+    "state": "preparing",
+    "target_digest": "763a465fe6bd603afff5b6ea8ed322a994bda93e63201ae8440f42bc10ff16de"
+  },
+  "target_id": "proposition"
+}
