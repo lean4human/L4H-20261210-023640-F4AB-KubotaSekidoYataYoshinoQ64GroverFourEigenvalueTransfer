@@ -24,6 +24,30 @@
           "value": "判定这一恰有四个不同特征值的图类中是否可能出现顶点型 Grover 完美态转移。若答案为否，结合定理 1.2 还可排除真正强步正则图上的此类转移。"
         }
       },
+      "review": {
+        "boundary_cases": "Distinct vertices in a connected regular graph imply positive degree. Positivity of the time and norm one of the phase are explicit, and the exact spectrum requires all four distinct values.",
+        "correspondence": {
+          "conclusion": "The target asserts that all the graph and transfer witnesses exist and satisfy the source transfer equation. The cited result is a disproof of this same existence assertion.",
+          "correspondence": "SimpleGraph.Dart indexes the evolution and states. The entry formula agrees with Section 2.1, and conjugate transpose applied to Pi.single agrees with the vertex type definition. The set equality and witness conjuncts preserve the entire source claim.",
+          "definitions": "Sections 2.1 and 2.2 give symmetric arcs, normalized terminus incidence, reversal, Grover evolution, coordinate vertex states and perfect vertex-type transfer. The paragraph following Definition 2.3 specifies the distinct-eigenvalue set.",
+          "hypotheses": "The source assumes finite simple undirected graphs. The selected graph is connected and regular of degree k, with exactly the displayed adjacency eigenvalues. The transfer uses distinct vertices, a positive integer time and a unit complex phase.",
+          "reviewer": "site-review-upYhutVfMy2-9Iv0GlJ4ANx6xGfYzz29XUO6LqTlfAE",
+          "scope": "The target covers the entire Question 6.4 spectral class, with unrestricted order and multiplicities. The eigenvalue-support question and individual table realizations have separate source coordinates.",
+          "source_statement": "Question 6.4 on p. 19 asks for the existence of a connected regular graph with the specified eigenvalues and perfect state transfer, and asks for nonexistence to be proved if the answer is negative."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its Grover evolution, terminus matrix and states locally. The fixed TrureTuring import appears in the separate disproof and is verified by the topic repository CI.",
+        "domains": "V is a finite vertex type, G a simple undirected graph, k and the discrete time natural numbers, the spectrum a set of real scalars, and the phase and arc-space amplitudes complex.",
+        "evidence": {
+          "audit_sha256": "2ae98d5ecaf5030bd49ed9f7dd982e3070ade09f1760b765a598654540334d07",
+          "owner_pull_request": 1,
+          "proposal_sha256": "51b01fa4ff1fd9b8a56ab22e6807ccb8798ef6e5effa112cd595661ba33e6751"
+        },
+        "nonvacuity": "The source recognizes graphs with the displayed spectrum, including the degree-four, order-eight realization in Table 2. Transfer is a separate substantive condition on the corresponding nonzero states.",
+        "preparer": "site-publication-7b256355208c2f994fc868912a61261aab332023",
+        "reviewer": "site-review-upYhutVfMy2-9Iv0GlJ4ANx6xGfYzz29XUO6LqTlfAE",
+        "source_sha256": "53c33c82a7ab148eb2df10ff8bbe1ba1a26d77e67b9ee540899a08ecd892fd6f",
+        "target_digest": "763a465fe6bd603afff5b6ea8ed322a994bda93e63201ae8440f42bc10ff16de"
+      },
       "source": {
         "authors": [
           "Sho Kubota",
@@ -37,7 +61,7 @@
         "revision": "7b256355208c2f994fc868912a61261aab332023",
         "sha256": "53c33c82a7ab148eb2df10ff8bbe1ba1a26d77e67b9ee540899a08ecd892fd6f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "763a465fe6bd603afff5b6ea8ed322a994bda93e63201ae8440f42bc10ff16de"
     }
   }
